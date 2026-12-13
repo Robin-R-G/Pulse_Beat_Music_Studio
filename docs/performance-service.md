@@ -29,7 +29,7 @@ JSON out: `{ "notes": [...] }` in the same form. A note may also have `x` with a
 `delay` (seconds), `rate` (Hz), `from` (semitones to slide in from), `glide` (seconds), `soft` (0 to 1)
 and `swell` (-1 to 1).
 
-PULSAR checks the answer. Every source note must still be there, with the same pitch and within a
+Pulse Beat checks the answer. Every source note must still be there, with the same pitch and within a
 quarter beat of its place, and `faithful` may not add notes. Otherwise the result is refused.
 
 The service must allow requests from `http://localhost:3000` (`Access-Control-Allow-Origin` and

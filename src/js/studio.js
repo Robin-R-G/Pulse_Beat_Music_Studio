@@ -632,7 +632,7 @@ export class Studio {
       let ok = false;
       dialog({
         title: 'Use your microphone?', confirm: 'Continue', cancel: 'Not now',
-        body: h('div', { class: 'stack' }, h('p', {}, 'To record, PULSAR needs to hear your microphone or audio input. Your browser will ask you to allow it next.'),
+        body: h('div', { class: 'stack' }, h('p', {}, 'To record, Pulse Beat needs to hear your microphone or audio input. Your browser will ask you to allow it next.'),
           h('p', { class: 'hint' }, 'It is used only while you record or listen to yourself. The recording is saved in this browser, on this computer.')),
         onConfirm: () => { ok = true; this.prefs.micExplained = true; localStorage.setItem(PREFS, JSON.stringify(this.prefs)); },
       }).addEventListener('close', () => done(ok));
@@ -712,7 +712,7 @@ export class Studio {
       if (secs < .5) { await deleteParts(take); continue; }
       await new Promise(done => dialog({
         title: 'Recover a recording?', confirm: 'Recover', cancel: 'Delete it',
-        body: h('p', {}, `PULSAR closed while recording on ${new Date(at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. ${Math.round(secs)} seconds were kept.`),
+        body: h('p', {}, `Pulse Beat closed while recording on ${new Date(at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. ${Math.round(secs)} seconds were kept.`),
         onCancel: async () => { await deleteParts(take); done(); },
         onConfirm: () => this.attempt(async () => {
           const data = new Float32Array(length);
@@ -910,7 +910,7 @@ export class Studio {
     this.root.replaceChildren(
       h('header', { class: 'topbar' },
         iconBtn('back', 'Back to projects', () => this.onExit()),
-        h('div', { class: 'logo' }, h('i'), 'PULSAR'), name, this.status, h('span', { class: 'grow' }),
+        h('div', { class: 'logo' }, h('i'), 'Pulse Beat'), name, this.status, h('span', { class: 'grow' }),
         this.helpbar.button,
         h('button', { class: 'btn', title: 'Import', 'aria-label': 'Import', onclick: () => pickFiles(true, f => this.importFiles(f), MUSIC_FILES) }, icon('import', 16), h('span', {}, 'Import')),
         h('button', { class: 'btn primary', onclick: () => this.exportDialog() }, 'Export')),

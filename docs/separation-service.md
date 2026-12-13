@@ -1,11 +1,11 @@
 # Connecting a stem separation service
 
-PULSAR splits songs into vocals, drums, bass and other without any setup. That built-in method has no
+Pulse Beat splits songs into vocals, drums, bass and other without any setup. That built-in method has no
 trained model, so some sound leaks between stems.
 
 For cleaner stems, or for guitar, piano, strings and backing vocals, you can run a separation model as a
 small web service and enter its address in **Convert → Stem separation → Connect a service**. No such
-service is included with PULSAR. Any model works as long as the service answers these two requests.
+service is included with Pulse Beat. Any model works as long as the service answers these two requests.
 
 ## `GET /capabilities`
 
@@ -14,7 +14,7 @@ service is included with PULSAR. Any model works as long as the service answers 
 ```
 
 Known stem names: `vocals`, `drums`, `bass`, `other`, `guitar`, `piano`, `strings`, `backing_vocals`.
-PULSAR offers only the stems listed here.
+Pulse Beat offers only the stems listed here.
 
 ## `POST /separate?stems=vocals,drums`
 
@@ -34,4 +34,4 @@ Access-Control-Allow-Headers: Content-Type
 ## Privacy
 
 With an address on your own computer, the audio stays there. With any other address, the selected clip is
-uploaded to that server. PULSAR says so before you start, and sends nothing until you press the button.
+uploaded to that server. Pulse Beat says so before you start, and sends nothing until you press the button.

@@ -28,9 +28,9 @@ const server = http.createServer((req, res) => {
 
 server.on('error', err => {
   console.error(err.code === 'EADDRINUSE'
-    ? `Port ${PORT} is already in use. PULSAR may already be running: http://localhost:${PORT}`
+    ? `Port ${PORT} is already in use. Pulse Beat may already be running: http://localhost:${PORT}`
     : err.message);
   process.exit(1);
 });
 // Loopback only: the studio must not be reachable from other devices on the network.
-server.listen(PORT, '127.0.0.1', () => console.log(`PULSAR Studio: http://localhost:${PORT}`));
+server.listen(PORT, '127.0.0.1', () => console.log(`Pulse Beat Music Studio: http://localhost:${PORT}`));

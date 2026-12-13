@@ -335,7 +335,7 @@ export class Perform {
     const input = h('input', { type: 'text', value: last || 'http://localhost:8001', 'aria-label': 'Service address', spellcheck: false, autocomplete: 'off' }), note = h('p', { class: 'hint', role: 'status' }, '');
     dialog({
       title: 'Connect a performance service', confirm: 'Connect',
-      body: h('div', { class: 'stack' }, h('p', {}, 'Enter the address of a service you run or trust, for example one around a trained model. None is included with PULSAR; docs/performance-service.md explains how to make one.'), input, note),
+      body: h('div', { class: 'stack' }, h('p', {}, 'Enter the address of a service you run or trust, for example one around a trained model. None is included with Pulse Beat; docs/performance-service.md explains how to make one.'), input, note),
       onConfirm: async () => {
         note.textContent = 'Checking…';
         try {

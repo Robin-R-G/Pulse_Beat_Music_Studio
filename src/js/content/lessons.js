@@ -184,12 +184,12 @@ export const LESSONS = [
       { text: 'Press [[Add track]] and choose [[Voice/Audio]]. If you already have one, click it.', at: '.corner .btn', when: s => s.track?.type === 'audio' },
       { text: 'Put on headphones. Otherwise the microphone records the song as well as you.' },
       { text: 'Open [[Recording settings]] to choose your microphone. You can keep the count-in on: it gives you one bar to get ready.', at: '@Recording settings' },
-      { text: 'Press [[Record (R)]]. The browser asks for the microphone the first time, because PULSAR cannot hear you without it. The sound stays on this computer.', at: '.rec-btn', when: s => !!s.recording },
+      { text: 'Press [[Record (R)]]. The browser asks for the microphone the first time, because Pulse Beat cannot hear you without it. The sound stays on this computer.', at: '.rec-btn', when: s => !!s.recording },
       { text: 'Play or sing after the count-in. Press the red button or Space to stop.', at: '.rec-btn', when: s => !s.recording && s.project.tracks.some(t => t.type === 'audio' && t.clips.length) },
       { text: 'Your take is on the timeline. Go back to the start and listen.', at: '.clip.audio' },
     ],
     practice: 'Record ten seconds of humming. Then record it again a little closer to the microphone and compare.',
-    undo: '[[Undo (Ctrl+Z)]] removes a take. If the page closes during a recording, PULSAR offers to recover it when you open the song again.',
+    undo: '[[Undo (Ctrl+Z)]] removes a take. If the page closes during a recording, Pulse Beat offers to recover it when you open the song again.',
   },
   {
     id: 'beat', group: 'add', title: 'Make a beat', guide: 'beat',
@@ -389,7 +389,7 @@ export const LESSONS = [
     why: 'Useful for practising along and for sketches.',
     steps: [
       { text: 'Open [[Convert]] and find [[Stem separation]].', at: '#Stem separation', tab: 'convert' },
-      { text: 'Tick the parts you want. The grey ones need a separation service, which PULSAR does not include.', at: '.stem-checks', tab: 'convert' },
+      { text: 'Tick the parts you want. The grey ones need a separation service, which Pulse Beat does not include.', at: '.stem-checks', tab: 'convert' },
       { text: 'Press [[Separate into tracks]]. This can take a while. You can cancel it.', at: '@Separate into tracks', tab: 'convert', watch: s => s.project.tracks.length },
       { text: 'Mute the original track and listen to the parts. Expect some sound to leak between them.', at: '.head .muted' },
     ],
@@ -418,7 +418,7 @@ export const LESSONS = [
     why: 'Your ears get used to your own mix. A finished song shows where you stand.',
     steps: [
       { text: 'Open [[Mastering]] and find [[Reference track]].', at: '#Reference track', tab: 'master' },
-      { text: 'Press [[Choose a song]] and pick a file. PULSAR then compares it with your mix by itself. If a song is already there, press [[Compare with my mix]]. The file stays on this computer and is not exported.', at: '#Reference track', tab: 'master', when: s => !!s.mastering.ref },
+      { text: 'Press [[Choose a song]] and pick a file. Pulse Beat then compares it with your mix by itself. If a song is already there, press [[Compare with my mix]]. The file stays on this computer and is not exported.', at: '#Reference track', tab: 'master', when: s => !!s.mastering.ref },
       { text: 'Read the differences. [[Preview these settings]] tries them without changing your song.', at: '#Reference track', tab: 'master' },
     ],
     practice: 'Listen to the reference first and say in one sentence what you like about its sound.',

@@ -4,7 +4,7 @@ import { h, icon } from '../ui.js';
 
 const NAV = [['#/tools', 'Tools'], ['#/learn', 'Learn'], ['#/guide', 'Guide'], ['#/songs', 'My songs']];
 
-export const logo = () => h('a', { class: 'logo', href: '#/', 'aria-label': 'PULSAR, home page' }, h('i'), 'PULSAR');
+export const logo = () => h('a', { class: 'logo', href: '#/', 'aria-label': 'Pulse Beat Music Studio, home page' }, h('i'), 'Pulse Beat', h('small', {}, 'Music Studio'));
 
 function nav(active) {
   const links = h('div', { class: 'nav-links', id: 'nav-links' }, NAV.map(([href, text]) => h('a', { href, 'aria-current': href === active ? 'page' : null }, text)));
@@ -23,7 +23,7 @@ function footer() {
 
 /** Replaces the page. Returns the main element. */
 export function showPage(root, { active, title, name }, ...content) {
-  document.title = title ? `${title} · PULSAR Studio` : 'PULSAR Studio: make music in your browser';
+  document.title = title ? `${title} · Pulse Beat Music Studio` : 'Pulse Beat Music Studio: make music in your browser';
   const main = h('main', { id: 'main', tabIndex: -1 }, content);
   root.className = `page page-${name}`;
   root.removeAttribute('style');

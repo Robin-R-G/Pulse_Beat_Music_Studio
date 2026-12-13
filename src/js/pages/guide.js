@@ -62,7 +62,7 @@ export function guide(root, { at }) {
   const toc = h('details', { class: 'toc', open: innerWidth > 900 }, h('summary', {}, 'Contents'), h('nav', { 'aria-label': 'Guide contents' }, contents));
 
   const main = showPage(root, { name: 'guide', active: '#/guide', title: 'Guidebook' },
-    h('div', { class: 'page-head tall' }, h('h1', {}, 'PULSAR guidebook'), h('p', {}, 'Every tool in the studio, what it is for and how to use it.')),
+    h('div', { class: 'page-head tall' }, h('h1', {}, 'Pulse Beat guidebook'), h('p', {}, 'Every tool in the studio, what it is for and how to use it.')),
     h('div', { class: 'guide-grid' },
       h('aside', {}, h('div', { class: 'find' }, search, none), h('button', { class: 'btn', onclick: print }, icon('print', 16), 'Print / Save as PDF'), toc),
       h('div', { class: 'guide-body' }, chapters)));

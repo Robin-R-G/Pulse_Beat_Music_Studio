@@ -1,4 +1,4 @@
-# PULSAR Studio
+# Pulse Beat Music Studio
 
 A free music studio that runs in the browser. Record, make beats, play instruments, mix, master and export.
 
@@ -12,7 +12,7 @@ You need [Node.js](https://nodejs.org). There is nothing else to install.
 npm start
 ```
 
-Then open http://localhost:3000. On Windows you can double-click `Start PULSAR.bat` instead.
+Then open http://localhost:3000. On Windows you can double-click `Start Pulse Beat.bat` instead.
 
 ## Other commands
 

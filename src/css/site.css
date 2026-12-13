@@ -33,6 +33,7 @@
 .site-nav nav { display: flex; align-items: center; gap: 28px; max-width: var(--wide); height: 68px; margin: 0 auto; padding: 0 var(--gut); }
 .page .logo { color: var(--text); text-decoration: none; font: 700 18px var(--display); letter-spacing: .14em; }
 .page .logo i { width: 24px; height: 24px; border-radius: 7px; }
+.page .logo small { font: 500 14px var(--display); letter-spacing: .02em; text-transform: none; color: var(--dim); }
 .nav-links { display: flex; gap: 26px; margin-left: auto; }
 .nav-links a { text-decoration: none !important; color: var(--dim) !important; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--text) !important; }
@@ -374,3 +375,4 @@
   .entry details summary { list-style: none; }
   .term { border: 0; } .ui { padding: 0; background: none; }
 }
+@media (max-width: 900px) { .site-nav .logo small { display: none; } }

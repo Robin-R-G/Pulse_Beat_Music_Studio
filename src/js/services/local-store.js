@@ -35,7 +35,7 @@ function open() {
       resolve(db);
     };
     req.onerror = () => { opening = null; reject(req.error); };
-    req.onblocked = () => { opening = null; reject(new Error('PULSAR is open in another tab with an older version. Close that tab and reload.')); };
+    req.onblocked = () => { opening = null; reject(new Error('Pulse Beat is open in another tab with an older version. Close that tab and reload.')); };
   });
   return opening;
 }

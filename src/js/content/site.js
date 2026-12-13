@@ -39,7 +39,7 @@ export const TOOLS = [
 /** What to know before starting. Keep this true: it describes storage, recording and limits. */
 export const FACTS = [
   ['Songs stay on this computer', 'They are saved in this browser only. There is no account, no cloud copy and no sync with your phone. If you clear the browser\'s data they are gone, so export what matters.', 'saving'],
-  ['The microphone waits for you', 'PULSAR asks for it only when you press a recording button. Recordings stay here too, unless you connect an outside service yourself.', 'record'],
+  ['The microphone waits for you', 'Pulse Beat asks for it only when you press a recording button. Recordings stay here too, unless you connect an outside service yourself.', 'record'],
   ['Helpers, not magic', 'Perform, AutoMix and the splitting tool follow rules and measurements. They give you a starting point, and you decide.', 'missing'],
   ['What it does not do', 'No MP3 export, no plug-ins and no publishing. The guide has the full list.', 'missing'],
 ];
@@ -49,7 +49,7 @@ export const STARTS = [
   {
     id: 'audio', icon: 'mic', title: 'Record voice or guitar', line: 'You have something to sing or play.', lesson: 'record', go: 'Open with a recording track',
     next: ['The studio opens with an empty recording track.', 'Short steps show you how to choose a microphone and begin.', 'You press the red button when you are ready.'],
-    note: 'Your browser asks for the microphone only when you press Record. PULSAR needs it to hear you, and the sound stays on this computer. Headphones help.',
+    note: 'Your browser asks for the microphone only when you press Record. Pulse Beat needs it to hear you, and the sound stays on this computer. Headphones help.',
   },
   {
     id: 'drums', icon: 'drums', title: 'Make a beat', line: 'You want a rhythm first. No experience needed.', lesson: 'beat', go: 'Open with a drum track',

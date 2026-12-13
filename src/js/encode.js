@@ -92,7 +92,7 @@ export function opusSamples(p) {
 
 export function oggOpus(packets, head, length) {
   if (!head) { head = new Uint8Array(19); head.set([...'OpusHead'].map(c => c.charCodeAt(0))); head.set([1, 2, 0x38, 1, 0x80, 0xbb], 8); }
-  const skip = head[10] | head[11] << 8, vendor = [...'PULSAR Studio'].map(c => c.charCodeAt(0));
+  const skip = head[10] | head[11] << 8, vendor = [...'Pulse Beat Music Studio'].map(c => c.charCodeAt(0));
   const tags = Uint8Array.from([...[...'OpusTags'].map(c => c.charCodeAt(0)), vendor.length, 0, 0, 0, ...vendor, 0, 0, 0, 0]);
   const pages = [page([head], { granule: 0, seq: 0, flags: 2 }), page([tags], { granule: 0, seq: 1, flags: 0 })], end = length + skip;
   let at = 0, batch = [], laces = 0;

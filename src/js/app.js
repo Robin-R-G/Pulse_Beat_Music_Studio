@@ -27,7 +27,7 @@ function route() {
   queue = queue.then(show).catch(err => {
     console.error(err);
     root.className = 'loading';
-    root.replaceChildren(h('p', {}, `PULSAR could not show this page: ${err.message}`), h('a', { class: 'btn', href: '#/' }, 'Home page'));
+    root.replaceChildren(h('p', {}, `Pulse Beat could not show this page: ${err.message}`), h('a', { class: 'btn', href: '#/' }, 'Home page'));
   });
 }
 
@@ -62,7 +62,7 @@ async function openStudio(id) {
   try {
     await next.open(id);
     studio = next;
-    document.title = `${next.project.name} · PULSAR Studio`;
+    document.title = `${next.project.name} · Pulse Beat Music Studio`;
   } catch (err) {
     console.error(err);
     after = null;

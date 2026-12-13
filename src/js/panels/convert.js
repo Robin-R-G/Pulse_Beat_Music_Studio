@@ -62,7 +62,7 @@ export class Convert {
     const input = h('input', { type: 'text', value: last || 'http://localhost:8000', 'aria-label': 'Service address', spellcheck: false, autocomplete: 'off' }), note = h('p', { class: 'hint', role: 'status' }, '');
     dialog({
       title: 'Connect a separation service', confirm: 'Connect',
-      body: h('div', { class: 'stack' }, h('p', {}, 'Enter the address of a separation service you run or trust. None is included with PULSAR.'), input, note),
+      body: h('div', { class: 'stack' }, h('p', {}, 'Enter the address of a separation service you run or trust. None is included with Pulse Beat.'), input, note),
       onConfirm: async () => {
         note.textContent = 'Checking…';
         try {

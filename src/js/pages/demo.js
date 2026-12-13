@@ -78,7 +78,7 @@ export class Demo {
       h('button', { class: 'demo-play', 'aria-label': 'Pause the demo song', onclick: () => this.hush() }, icon('pause', 18)), h('span', {}, song.name),
       h('span', { class: 'mini-bars', 'aria-hidden': 'true' }, song.tracks.map(t => h('i', { style: `--c:${t.color}`, data: { level: t.id } }))));
     this.state = h('p', { class: 'demo-note', role: 'status' }, 'Made only with sounds from the library. Nothing plays until you press the button.');
-    this.el = h('section', { class: 'demo', 'aria-label': 'Playable song made in PULSAR' },
+    this.el = h('section', { class: 'demo', 'aria-label': 'Playable song made in Pulse Beat' },
       h('div', { class: 'demo-bar' },
         iconBtn('start', 'Back to the start', () => this.seek(0)), this.play, this.clock,
         h('span', { class: 'demo-title' }, h('b', {}, song.name), h('small', {}, `${song.bpm} BPM, A minor`)),

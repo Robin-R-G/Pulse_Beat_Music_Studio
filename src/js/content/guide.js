@@ -41,7 +41,7 @@ export const GUIDE = [
   },
   {
     id: 'saving', group: 'songs', title: 'Saving, storage and deleting',
-    what: 'PULSAR saves by itself, about half a second after each change. Songs are kept in this browser, on this computer. Nothing is uploaded.',
+    what: 'Pulse Beat saves by itself, about half a second after each change. Songs are kept in this browser, on this computer. Nothing is uploaded.',
     why: 'Knowing where a song lives tells you how to keep it safe.',
     steps: [
       'Look next to the song name. [[Saved on this computer]] means everything is stored. [[Saving…]] means it is being written.',
@@ -55,8 +55,8 @@ export const GUIDE = [
     undo: 'Deleting a song removes it and its recordings for good. There is no trash folder. Deleting a track or clip inside a song is different: [[Undo]] brings it back.',
     notes: [
       'Songs do not follow you to another browser, another computer or a private window.',
-      'Clearing the browser\'s site data deletes your songs. PULSAR asks the browser to protect them when the disk is full, but the browser decides.',
-      'If the page closes while you record from a microphone, the part already captured is kept. Open the song again and PULSAR offers to [[Recover]] it.',
+      'Clearing the browser\'s site data deletes your songs. Pulse Beat asks the browser to protect them when the disk is full, but the browser decides.',
+      'If the page closes while you record from a microphone, the part already captured is kept. Open the song again and Pulse Beat offers to [[Recover]] it.',
     ],
     lessons: ['course-9'],
   },
@@ -217,7 +217,7 @@ export const GUIDE = [
     ],
     undo: '[[Undo]] removes a take from the timeline. Redo brings it back.',
     notes: [
-      'PULSAR uses the microphone only while you record, hum a melody or switch on [[In]]. The sound stays on this computer.',
+      'Pulse Beat uses the microphone only while you record, hum a melody or switch on [[In]]. The sound stays on this computer.',
       'If access was blocked, click the icon in the address bar, allow the microphone and try again.',
       'One input is recorded at a time, in mono. Recording a second take does not replace the first; both play until you mute or delete one.',
       'A guitar needs an audio interface, or a microphone in front of the amp. For an electric guitar recorded directly, add the Guitar Amp & Cabinet effect.',
@@ -289,7 +289,7 @@ export const GUIDE = [
   },
   {
     id: 'sounds', group: 'adding', title: 'Browse the sound library',
-    what: 'Sounds holds ready-made loops and single drum hits made for PULSAR. Loops are note patterns, so they follow your tempo and key.',
+    what: 'Sounds holds ready-made loops and single drum hits made for Pulse Beat. Loops are note patterns, so they follow your tempo and key.',
     why: 'A quick way to start when the page is empty. You can change every note afterwards.',
     steps: [
       'Press [[Sounds]] at the bottom right.',
@@ -326,7 +326,7 @@ export const GUIDE = [
     ],
     undo: '[[Undo]] removes an imported clip. The file on your computer is never changed.',
     notes: [
-      'WAV, MP3, OGG, Opus, FLAC, M4A and AAC are offered. Which of them open depends on your browser; WAV and MP3 work everywhere PULSAR does.',
+      'WAV, MP3, OGG, Opus, FLAC, M4A and AAC are offered. Which of them open depends on your browser; WAV and MP3 work everywhere Pulse Beat does.',
       'Files can be up to 400 MB. MIDI files can be up to 5 MB.',
       'Imported audio keeps its own speed. Set the song to the same {{bpm|BPM}} if you want them to line up.',
       'A MIDI file added to an empty song sets the tempo. Very high and low notes are moved by octaves to fit the editor.',
@@ -520,7 +520,7 @@ export const GUIDE = [
     undo: 'Your original audio always stays in place. [[Undo]] removes the new tracks.',
     notes: [
       'Built-in separation works by how sounds behave, not with a trained model. Parts will bleed into each other.',
-      'PULSAR does not include or host a separation service.',
+      'Pulse Beat does not include or host a separation service.',
     ],
     lessons: ['convert', 'stems'],
   },
@@ -575,7 +575,7 @@ export const GUIDE = [
     ],
     controls: [
       ['Style', 'The kind of music. It changes how far forward drums, bass and vocals sit.'],
-      ['Part', 'What a track is. PULSAR guesses from its name and type; correct it here.', '^What .+ is$'],
+      ['Part', 'What a track is. Pulse Beat guesses from its name and type; correct it here.', '^What .+ is$'],
       ['Suggest a full mix', 'Measures all tracks and proposes a balance.'],
       ['Mix instruction', 'A short wish in plain words.'],
       ['Suggest this change', 'Proposes only what you asked for.'],
@@ -596,7 +596,7 @@ export const GUIDE = [
     what: 'Final adjustments to the whole song: tone, {{compression|compression}}, width and overall loudness. You try settings as a preview and then apply them.',
     why: 'It helps a finished mix sound full and even, at a sensible volume next to other songs.',
     steps: [
-      'Finish your mix first, then open [[Mastering]]. PULSAR measures the song.',
+      'Finish your mix first, then open [[Mastering]]. Pulse Beat measures the song.',
       'Pick a starting point, such as Even Keel, and press play.',
       'Switch between [[Original]] and [[Mastered]]. Keep [[Match loudness]] on, because louder always seems better at first.',
       'Turn [[Intensity]] down if it is too much.',
@@ -659,13 +659,13 @@ export const GUIDE = [
       ['Sample rate', '44.1 kHz for music, 48 kHz for video. Small formats always use 48 kHz.'],
     ],
     lists: ['formats'],
-    off: 'If PULSAR says there is nothing to export, add a clip first. [[Sample rate]] is grey for compressed formats.',
+    off: 'If Pulse Beat says there is nothing to export, add a clip first. [[Sample rate]] is grey for compressed formats.',
     notes: [
       'Muted tracks are left out. If a track has solo on, only soloed tracks are in the song.',
       'Separate files ignore mute, solo and mastering, so every part is there.',
       'MP3 is not available. Opus and AAC appear only when your browser can write them.',
       'If the song is too loud for the format, it is turned down just enough, and the list tells you by how much.',
-      'PULSAR does not publish or upload songs.',
+      'Pulse Beat does not publish or upload songs.',
     ],
     lessons: ['course-9'],
   },
@@ -706,7 +706,7 @@ export const GUIDE = [
     ],
   },
   {
-    id: 'missing', group: 'reference', title: 'What PULSAR does not do',
+    id: 'missing', group: 'reference', title: 'What Pulse Beat does not do',
     what: 'These are not in the app. They are listed so that you do not search for them. None of them is promised for later.',
     why: 'It is better to know before you plan a song around something.',
     bullets: [

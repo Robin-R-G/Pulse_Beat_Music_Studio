@@ -1,8 +1,8 @@
 {
-  "name": "pulsar-studio",
+  "name": "pulse-beat-music-studio",
   "version": "3.0.0",
   "private": true,
-  "description": "PULSAR Studio: a local music studio that runs in the browser",
+  "description": "Pulse Beat Music Studio: a local music studio that runs in the browser",
   "scripts": {
     "start": "node server.js",
     "test": "node --test \"test/*.test.mjs\"",

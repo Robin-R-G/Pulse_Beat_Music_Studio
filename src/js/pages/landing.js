@@ -19,7 +19,7 @@ export function landing(root, { at, last, openSong, openCopy }) {
     h('section', { class: 'hero-top' },
       h('div', { class: 'hero-side' },
         h('h1', {}, 'Make a whole song in this browser tab.'),
-        h('p', {}, 'PULSAR is a free music creation studio. Record your voice, build a beat, play instruments, then mix and finish the song. No account to make and no plug-ins to set up.'),
+        h('p', {}, 'Pulse Beat Music Studio is free and runs in your browser. Record your voice, build a beat, play instruments, then mix and finish the song. No account to make and no plug-ins to set up.'),
         h('div', { class: 'cta' }, h('a', { class: 'btn big primary', href: '#/start' }, 'Make your first song'), h('a', { class: 'btn big', href: '#/learn' }, 'Learn the tools')),
         last && h('button', { class: 'link', onclick: () => openSong(last.id) }, `Continue "${last.name}"`)),
       harp.el),

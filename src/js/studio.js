@@ -1,6 +1,6 @@
 // Studio controller: owns the project, undo history, saving, recording and layout.
 
-import { h, icon, iconBtn, select, dialog, toast, askText, pickFiles, download, MUSIC_FILES } from './ui.js';
+import { h, icon, mark, iconBtn, select, dialog, toast, askText, pickFiles, download, MUSIC_FILES } from './ui.js';
 import { Engine, MicRecorder, openMonitor, clipBeats, projectEnd, renderMix, bufferPeak } from './engine.js';
 import { encodeAs, describeFile, compressedFormats, formatRate, WAV_FORMATS } from './encode.js';
 import { getProject, saveProject, saveAudio, getAudio, getSetting, savePart, listParts, deleteParts, createTrack, audioClip, noteClip, uid, projectAudioIds, storeKind, MAX_TRACKS } from './storage.js';
@@ -910,7 +910,7 @@ export class Studio {
     this.root.replaceChildren(
       h('header', { class: 'topbar' },
         iconBtn('back', 'Back to projects', () => this.onExit()),
-        h('div', { class: 'logo' }, h('i'), 'Pulse Beat'), name, this.status, h('span', { class: 'grow' }),
+        h('div', { class: 'logo' }, mark(), 'Pulse Beat'), name, this.status, h('span', { class: 'grow' }),
         this.helpbar.button,
         h('button', { class: 'btn', title: 'Import', 'aria-label': 'Import', onclick: () => pickFiles(true, f => this.importFiles(f), MUSIC_FILES) }, icon('import', 16), h('span', {}, 'Import')),
         h('button', { class: 'btn primary', onclick: () => this.exportDialog() }, 'Export')),

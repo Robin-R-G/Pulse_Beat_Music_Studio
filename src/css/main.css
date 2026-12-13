@@ -64,7 +64,9 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border: 0; bord
 /* Top bars */
 .topbar { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; flex: none; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.logo i { width: 20px; height: 20px; border-radius: 6px; background: radial-gradient(circle, #000 0 22%, transparent 24%), var(--accent); }
+.mark { width: 24px; height: 24px; flex: none; fill: none; stroke: #06110f; stroke-width: 4; stroke-linecap: round; }
+.mark rect { fill: var(--accent); stroke: none; }
+.mark .dot { fill: #06110f; stroke: none; transform-box: fill-box; transform-origin: center; }
 .song-name { font-weight: 600; padding: 4px 8px; border-radius: 6px; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .song-name:hover { background: var(--s3); }
 .status { color: var(--faint); font-size: 12px; white-space: nowrap; }

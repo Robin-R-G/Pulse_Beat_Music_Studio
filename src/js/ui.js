@@ -51,6 +51,18 @@ export function icon(name, size = 18) {
   return svg;
 }
 
+/** The logo: a P whose stem is a beat and whose bowl is a drum. The dot is its own shape so it can beat. Same drawing as src/icon.svg. */
+export function mark() {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); };
+  for (const [k, v] of [['viewBox', '0 0 32 32'], ['class', 'mark'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
+  add('rect', { width: 32, height: 32, rx: 8 });
+  add('path', { d: 'M10 13.5V25.5' });
+  add('circle', { cx: 16.5, cy: 13.5, r: 6.5 });
+  add('circle', { cx: 16.5, cy: 13.5, r: 2.2, class: 'dot' });
+  return svg;
+}
+
 export const iconBtn = (name, title, onclick, cls = '') =>
   h('button', { class: `icon-btn ${cls}`, title, 'aria-label': title, onclick }, icon(name));
 

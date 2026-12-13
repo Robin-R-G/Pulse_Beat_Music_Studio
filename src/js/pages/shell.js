@@ -1,10 +1,10 @@
 // The frame around every page outside the studio: navigation, main area and footer.
 
-import { h, icon } from '../ui.js';
+import { h, icon, mark } from '../ui.js';
 
 const NAV = [['#/tools', 'Tools'], ['#/learn', 'Learn'], ['#/guide', 'Guide'], ['#/songs', 'My songs']];
 
-export const logo = () => h('a', { class: 'logo', href: '#/', 'aria-label': 'Pulse Beat Music Studio, home page' }, h('i'), 'Pulse Beat', h('small', {}, 'Music Studio'));
+export const logo = () => h('a', { class: 'logo', href: '#/', 'aria-label': 'Pulse Beat Music Studio, home page' }, mark(), 'Pulse Beat', h('small', {}, 'Music Studio'));
 
 function nav(active) {
   const links = h('div', { class: 'nav-links', id: 'nav-links' }, NAV.map(([href, text]) => h('a', { href, 'aria-current': href === active ? 'page' : null }, text)));

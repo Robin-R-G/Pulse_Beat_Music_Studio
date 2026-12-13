@@ -50,8 +50,8 @@ export function landing(root, { at, last, openSong, openCopy }) {
   main.append(demo.mini);
   const stopSteps = runSteps(main.querySelector('.path ol'));
   // The dot in the logo beats with the drums of the song.
-  const dot = root.querySelector('.site-nav .logo i');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) demo.kick = v => { dot.style.scale = (1 + Math.min(.35, v * .5)).toFixed(3); };
+  const dot = root.querySelector('.site-nav .mark .dot');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) demo.kick = v => { dot.style.scale = (1 + Math.min(.6, v * .9)).toFixed(3); };
   return () => { stopSteps(); harp.close(); figures.forEach(f => f.close()); demo.close(); };
 }
 

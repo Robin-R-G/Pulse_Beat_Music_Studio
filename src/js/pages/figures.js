@@ -2,7 +2,7 @@
 // All sound and all waveforms come from the studio's own engine.
 
 import { h, icon } from '../ui.js';
-import { Engine, renderMix } from '../engine.js';
+import { Engine, renderMix, restLater } from '../engine.js';
 import { createProject, createTrack, noteClip } from '../storage.js';
 import { BEATS, DRUM_LANES, beatNotes } from '../instruments.js';
 import { LOOPS } from '../music.js';
@@ -17,7 +17,7 @@ class Loop {
   get playing() { return !!this.engine?.playing; }
 
   async ready() {
-    this.loading ??= (async () => { const e = new Engine(); await e.init(this.project); if (this.closed) { e.destroy(); return; } this.engine = e; this.setup?.(e); })();
+    this.loading ??= (async () => { const e = new Engine({ latency: 'balanced' }); await e.init(this.project); if (this.closed) { e.destroy(); return; } this.engine = e; this.setup?.(e); })().catch(err => { this.loading = null; throw err; });
     await this.loading;
     return this.engine;
   }
@@ -30,7 +30,7 @@ class Loop {
     this.onstate(true);
     this._frame();
   }
-  hush() { if (this.playing) { this.engine.stop(0); this.onstate(false); } }
+  hush() { if (this.playing) { this.engine.stop(0); restLater(this.engine); this.onstate(false); } }
   _frame() {
     if (!this.playing || this.closed) return;
     const e = this.engine;
@@ -64,7 +64,7 @@ export function beatFigure(openCopy) {
     const b = cells.get(`${lane},${i}`);
     b.className = on ? 'on' : '';
     b.setAttribute('aria-pressed', String(on));
-    if (on) { hop(b); if (!loop.playing) { stage.take(loop); loop.ready().then(e => e?.noteOn(track, lane, .9)); } }
+    if (on) { hop(b); if (!loop.playing) { stage.take(loop); loop.ready().then(e => { if (!e) return; e.noteOn(track, lane, .9); restLater(e); }).catch(() => {}); } }
   };
   let paint = null;
   const key = (e, lane, i) => {
@@ -101,6 +101,8 @@ export function beatFigure(openCopy) {
 
 // Enough for a picture of the loudness, in half the time. What is played has full quality.
 const DRAFT = 22050;
+// One picture at a time, so that the page stays smooth and sounds do not break up.
+let drawing = Promise.resolve();
 
 /** Draws two versions of a sound as buttons. Pressing one plays it, pressing it again stops. */
 class Versions {
@@ -115,8 +117,8 @@ class Versions {
     this.sight = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       this.sight.disconnect();
-      this._draw(render, top).catch(() => { this.note.textContent = 'These pictures could not be drawn in this browser.'; });
-    }, { root: document.getElementById('app'), rootMargin: '1800px' });
+      drawing = drawing.then(() => this._draw(render, top)).catch(() => { this.note.textContent = 'These pictures could not be drawn in this browser.'; });
+    }, { root: document.getElementById('app'), rootMargin: '500px' });
     this.sight.observe(this.el);
   }
 

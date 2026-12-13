@@ -1,9 +1,12 @@
 // The harp at the top of the landing page. It has one string for every note the demo song can use.
 // Every movement is a note: the song plucks the strings, and so does the visitor. The song's notes
-// are shown silently until somebody presses something, because a page must not start to sound by itself.
+// are shown silently until somebody plays a string, because a page must not start to sound by itself.
+// From then on every string that a visitor touches is heard, and nothing moves in silence.
 
 import { h, icon } from '../ui.js';
 import { noteName, inKey } from '../music.js';
+import { Strings } from './strings.js';
+import { stage } from './demo.js';
 
 const LOW = 45, HIGH = 91, BEATS = 32, NECK = [1, 7], BOARD = [0]; // drum lanes that shake the frame
 const CHORDS = [[9, 0, 4], [5, 9, 0], [0, 4, 7], [7, 11, 2]]; // Am, F, C, G as note classes
@@ -18,6 +21,7 @@ export class Harp {
     for (let p = HIGH; p >= LOW; p--) if (inKey(p, song.key)) pitches.push(p); // short strings first
     this.strings = pitches.map((p, i) => ({ p, u: i / (pitches.length - 1), e: 0, t: 0, color: '#fff', at: .4, hz: 5 + (p - LOW) / 8, ring: 1.5 - (p - LOW) / 46 }));
     this.notes = song.tracks.flatMap(track => track.clips.flatMap(c => c.notes.map(n => ({ b: c.start + n.t, p: n.p, v: n.v, d: n.d * 60 / song.bpm, track })))).sort((a, b) => a.b - b.b);
+    this.sound = new Strings(pitches);
     this.dots = [];
     this.shake = { neck: 0, board: 0 };
     this.ghost = -2.5; // beats until the silent performance begins, so the opening strum can ring out
@@ -26,27 +30,32 @@ export class Harp {
 
     this.canvas = h('canvas', {
       'aria-hidden': 'true',
+      onpointerenter: e => { if (e.pointerType === 'mouse') this.sound.near(); },
       onpointerdown: e => this._down(e), onpointermove: e => this._move(e), onpointerleave: () => { this.x = null; },
       onpointerup: e => this._up(e), onpointercancel: () => { this.held = this.tap = false; this.x = null; },
     });
     this.motion = h('button', { class: 'btn harp-motion', onclick: () => this._toggleMotion() });
+    this.mute = h('button', { class: 'btn harp-motion', hidden: true, onclick: () => { this.live = !this.live; this._label(); } });
+    this.hint = h('p', { role: 'status' });
     this._label();
     this.el = h('div', { class: 'harp' }, this.canvas,
       h('div', { class: 'harp-bar' },
-        h('p', {}, 'Play it. The strings are tuned to the song below.'),
-        h('div', {}, h('button', { class: 'btn', onclick: () => this.strum() }, 'Strum a chord'), !STILL.matches && this.motion)));
+        this.hint,
+        h('div', {}, h('button', { class: 'btn', onclick: () => this.strum() }, 'Strum a chord'), this.mute, !STILL.matches && this.motion)));
     this.g = this.canvas.getContext('2d');
     this.ctl = new AbortController();
     this.sizer = new ResizeObserver(() => this._size());
     this.sizer.observe(this.canvas);
-    this.sight = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.wake(); });
+    this.sight = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.sound.rest(!this.seen); this.wake(); });
     this.sight.observe(this.canvas);
+    // The recordings are made once the page has settled, so the first pluck does not have to wait for them.
+    this._later(() => this.sound.prepare().catch(() => {}), 600);
     if (this.moving) this.strings.slice().reverse().forEach((s, i) => this._later(() => this._pluck(s, .7, '#eef2f6', .45), 250 + i * 34));
   }
 
   _later(fn, ms) { setTimeout(() => { if (!this.closed) fn(); }, ms); }
 
-  close() { this.closed = true; this.sizer.disconnect(); this.sight.disconnect(); }
+  close() { this.closed = true; this.sizer.disconnect(); this.sight.disconnect(); this.sound.close(); }
 
   // ── Playing ────────────────────────────────────────────────────────
 
@@ -61,21 +70,28 @@ export class Harp {
     this.wake();
   }
 
+  /** Plays a string out loud. The silent performance ends here, so that what moves is what is heard. */
+  _sound(s, vel, wait = 0) {
+    if (!this.demo.playing && stage.now) stage.take(this.demo);
+    if (!this.live) { this.live = this.played = true; this.moving = false; this._label(); }
+    this.sound.pluck(s.p, vel, wait);
+  }
+
   strum() {
     const classes = CHORDS[this.chord++ % CHORDS.length];
     const picked = this.strings.filter(s => classes.includes(s.p % 12) && s.p <= 86).reverse();
     picked.forEach((s, i) => {
       this._later(() => this._pluck(s, .9, '#eef2f6', .45), i * 45);
-      this.demo.pluck(s.p, .55 - i * .015, i * .045);
+      this._sound(s, .55 - i * .015, i * .045);
     });
   }
 
   _point(e) { const r = this.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 
-  _hit(s, y, sound, vel) {
+  _hit(s, y, sound, vel, wait = 0) {
     const [a, b] = this._ends(s);
     this._pluck(s, vel, '#eef2f6', Math.max(.12, Math.min(.88, (y - a) / (b - a))));
-    if (sound) this.demo.pluck(s.p, .35 + vel * .4);
+    if (sound) this._sound(s, .35 + vel * .4, wait);
   }
 
   _down(e) {
@@ -94,15 +110,19 @@ export class Harp {
     this.x = x;
     if (from == null) return;
     const [a, b] = from < x ? [from, x] : [x, from], vel = Math.min(1, .45 + (b - a) / 60);
-    for (const s of this.strings) {
+    const crossed = from < x ? this.strings : this.strings.slice().reverse();
+    let n = 0;
+    for (const s of crossed) {
       const sx = this._x(s), [top, end] = this._ends(s);
       if (sx <= a || sx > b || y < top - 20 || y > end + 20) continue;
       this.tap = false;
-      this._hit(s, y, this.held, vel);
+      // A fast sweep reports several strings at once. They are still heard one after the other.
+      this._hit(s, y, this.held || this.live, vel, Math.min(.06, n++ * .009));
     }
   }
 
   _up(e) {
+    this.sound.wake();
     if (this.tap) { const [x, y] = this._point(e); this._hit(this._nearest(x), y, true, .9); }
     this.held = this.tap = false;
     if (e.pointerType === 'touch') this.x = null;
@@ -112,11 +132,18 @@ export class Harp {
 
   _toggleMotion() {
     this.moving = !this.moving;
+    if (this.moving) this.live = false;
     try { localStorage.setItem(KEY, this.moving ? 'on' : 'off'); } catch { /* private window: the choice lasts for this visit */ }
     this._label();
     this.wake();
   }
-  _label() { this.motion.replaceChildren(icon(this.moving ? 'pause' : 'play', 16), this.moving ? 'Stop motion' : 'Start motion'); }
+  _label() {
+    this.mute.hidden = !this.live && !this.played;
+    this.mute.replaceChildren(icon('sounds', 16), this.live ? 'Sound on' : 'Sound off');
+    this.mute.setAttribute('aria-pressed', String(!!this.live));
+    this.hint.textContent = this.live ? 'Sweep across the strings. They are tuned to the song below.' : this.moving ? 'The harp is playing silently. Click a string to turn the sound on.' : 'Click a string to play it. They are tuned to the song below.';
+    this.motion.replaceChildren(icon(this.moving ? 'pause' : 'play', 16), this.moving ? 'Stop motion' : 'Start motion');
+  }
 
   // ── Following the song ─────────────────────────────────────────────
 

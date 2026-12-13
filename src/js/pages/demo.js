@@ -2,11 +2,10 @@
 // it does in the studio. Sound starts only when the visitor presses play.
 
 import { h, icon, iconBtn } from '../ui.js';
-import { Engine, clipBeats, playNote } from '../engine.js';
+import { Engine, clipBeats, restLater } from '../engine.js';
 import { createProject, createTrack, noteClip, uid } from '../storage.js';
 import { LOOPS } from '../music.js';
 import { fxPreset, masterPreset } from '../presets.js';
-import { EFFECTS, makeEffect } from '../effects.js';
 import { DRUM_LANES } from '../instruments.js';
 
 const BARS = 8, BEATS = BARS * 4;
@@ -119,7 +118,7 @@ export class Demo {
 
   async ready() {
     this.loading ??= (async () => {
-      const e = new Engine();
+      const e = new Engine({ latency: 'playback' });
       await e.init(this.song);
       if (this.closed) { e.destroy(); return; }
       e.beat = this.from ?? 0;
@@ -142,21 +141,7 @@ export class Demo {
     this._show();
     this._frame();
   }
-  hush() { if (this.playing) { this.engine.stop(); this._show(); } }
-
-  /** One note of the harp, with a little room around it. Mixes with the song when it plays. */
-  async pluck(pitch, vel, wait = 0) {
-    if (!this.playing) stage.take(this);
-    const e = await this.ready().catch(() => null);
-    if (!e || this.closed) return;
-    if (e.ctx.state !== 'running') e.ctx.resume();
-    if (!this.room) {
-      const f = makeEffect('reverb', { type: 'hall', mix: .3, decay: 3 });
-      this.room = EFFECTS.reverb.build(e.ctx, f.p, { bpm: this.song.bpm, key: this.song.key });
-      this.room.output.connect(e.graph.bus);
-    }
-    playNote(e.ctx, this.room.input, e.buffers, { type: 'synth', instrument: 'piano' }, pitch, vel, e.ctx.currentTime + .01 + wait, 1.6);
-  }
+  hush() { if (this.playing) { this.engine.stop(); restLater(this.engine); this._show(); } }
 
   _dock() { this.mini.hidden = !(this.playing && this.away); }
 

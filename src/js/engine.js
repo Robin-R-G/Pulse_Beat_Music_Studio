@@ -285,8 +285,9 @@ function click(ctx, out, t, accent) {
 // ── Transport ────────────────────────────────────────────────────────
 
 export class Engine {
-  constructor() {
-    this.ctx = new AudioContext({ latencyHint: 'interactive' });
+  /** `latency`: 'interactive' reacts fastest, for playing and recording. 'balanced' and 'playback' survive a busy computer better. */
+  constructor({ latency = 'interactive' } = {}) {
+    this.ctx = new AudioContext({ latencyHint: latency });
     this.buffers = new Map();
     this.voices = new Set();
     this.clicks = [];
@@ -488,8 +489,15 @@ export class Engine {
     this.stopCompare?.();
     this.stop();
     this.timer.terminate();
+    clearTimeout(this.sleep);
     this.ctx.close();
   }
+}
+
+/** Lets an engine sleep once its echoes have died away. Playing anything wakes it up again. */
+export function restLater(engine, ms = 6000) {
+  clearTimeout(engine.sleep);
+  engine.sleep = setTimeout(() => { if (!engine.playing && engine.ctx.state === 'running') engine.ctx.suspend(); }, ms);
 }
 
 // ── Microphone ───────────────────────────────────────────────────────
